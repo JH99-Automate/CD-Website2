@@ -1,0 +1,399 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Geist+Mono:wght@100..900&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  font-family: 'Inter', sans-serif;
+  background-color: #0a0a0a;
+  color: #fff;
+}
+
+/* Geist Mono font class */
+.font-geist-mono {
+  font-family: 'Geist Mono', monospace;
+}
+
+/* Hide scrollbars */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Custom animations */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(255, 255, 255, 0.2);
+  }
+}
+
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes icon-pulse {
+  0%, 100% { 
+    transform: scale(1);
+    filter: drop-shadow(0 0 0px rgba(255, 255, 255, 0));
+  }
+  50% { 
+    transform: scale(1.05);
+    filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.3));
+  }
+}
+
+@keyframes slide-in-left {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes border-glow {
+  0%, 100% {
+    border-color: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 0 0px rgba(255, 255, 255, 0);
+  }
+  50% {
+    border-color: rgba(255, 255, 255, 0.3);
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+  }
+}
+
+.get-started-button {
+  position: relative;
+  z-index: 10;
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.8s ease-out forwards;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-icon-pulse {
+  animation: icon-pulse 2s ease-in-out infinite;
+}
+
+.animate-slide-in-left {
+  animation: slide-in-left 0.8s ease-out forwards;
+}
+
+.animate-border-glow {
+  animation: border-glow 3s ease-in-out infinite;
+}
+
+/* Smooth scrolling and performance optimizations */
+html {
+  scroll-behavior: smooth;
+}
+
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom cursor for interactive elements */
+button, a {
+  cursor: pointer;
+}
+
+button:hover, a:hover {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Enhanced focus states for accessibility */
+button:focus-visible, a:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 2px;
+}
+
+/* Gradient text effect */
+.gradient-text {
+  background: linear-gradient(135deg, #ffffff 0%, #e0e0e0 50%, #ffffff 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-size: 200% 200%;
+  animation: gradient-shift 3s ease infinite;
+}
+
+/* Highlighted text effect */
+.highlight-text-blue-green {
+  background: linear-gradient(135deg, #67e8f9 0%, #38bdf8 33%, #3b82f6 66%, #22d3ee 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  position: relative;
+  display: inline-block;
+  font-weight: 700;
+  font-size: 1.1em;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  padding: 0.4em 0.6em;
+  margin: -0.1em 0 0.2em 0;
+  background-size: 200% 200%;
+  animation: gradient-shift 4s ease infinite;
+}
+
+.highlight-text-blue-green::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg,
+    rgba(103, 232, 249, 0.06) 0%,
+    rgba(56, 189, 248, 0.05) 33%,
+    rgba(59, 130, 246, 0.04) 66%,
+    rgba(34, 211, 238, 0.06) 100%);
+  border-radius: 4px;
+  z-index: -1;
+  opacity: 1;
+}
+
+.highlight-text-blue-green::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, 
+    transparent 0%,
+    rgba(103, 232, 249, 0.6) 10%,
+    rgba(56, 189, 248, 0.8) 25%,
+    rgba(59, 130, 246, 1.0) 50%,
+    rgba(34, 211, 238, 0.8) 75%,
+    rgba(103, 232, 249, 0.6) 90%,
+    transparent 100%);
+  border-radius: 1px;
+  opacity: 0.7;
+}
+
+/* Enhanced subline styling */
+.enhanced-subline {
+  background: linear-gradient(135deg, #d0d0d0 0%, #a0a0a0 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  line-height: 1.7;
+  letter-spacing: 0.02em;
+}
+
+/* Custom selection colors */
+::selection {
+  background-color: rgba(255, 255, 255, 0.2);
+  color: white;
+}
+
+::-moz-selection {
+  background-color: rgba(255, 255, 255, 0.2);
+  color: white;
+}
+
+/* Navigation arrow focus styles */
+button:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline-offset: 2px;
+}
+
+/* Service card enhancements */
+.service-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.service-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, 
+    transparent, 
+    rgba(255, 255, 255, 0.05), 
+    transparent);
+  transition: left 0.6s ease;
+}
+
+.service-card:hover::before {
+  left: 100%;
+}
+
+/* Technical grid background */
+.tech-grid {
+  background-image: 
+    linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Parallax container */
+.parallax-container {
+  transform-style: preserve-3d;
+  perspective: 1000px;
+}
+
+.parallax-element {
+  transform: translateZ(0);
+  transition: transform 0.3s ease;
+}
+
+.parallax-element:hover {
+  transform: translateZ(20px) scale(1.02);
+}
+
+/* Navigation styles */
+.nav-button-bracket {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.nav-button-bracket::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: -100%;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, 
+    transparent, 
+    rgba(255, 255, 255, 0.4), 
+    transparent);
+  transition: left 0.6s ease;
+  transform: translateY(-50%);
+}
+
+.nav-button-bracket:hover::before {
+  left: 100%;
+}
+
+/* Bracket animations */
+.bracket-left, .bracket-right {
+  transition: all 0.3s ease;
+  display: inline-block;
+}
+
+.nav-button-bracket:hover .bracket-left {
+  transform: translateX(-2px);
+  color: #60a5fa;
+}
+
+.nav-button-bracket:hover .bracket-right {
+  transform: translateX(2px);
+  color: #60a5fa;
+}
+
+.button-text {
+  transition: all 0.3s ease;
+  display: inline-block;
+}
+
+.nav-button-bracket:hover .button-text {
+  transform: translateY(-1px);
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.3);
+}
+
+/* Subtle glow effect on hover */
+.nav-button-bracket:hover {
+  filter: drop-shadow(0 0 4px rgba(96, 165, 250, 0.2));
+}
+
+/* Active state animation */
+.nav-button-bracket:active .button-text {
+  transform: translateY(0px) scale(0.98);
+}
+
+/* Focus state enhancement */
+.nav-button-bracket:focus-visible {
+  outline: none;
+}
+
+.nav-button-bracket:focus-visible .bracket-left,
+.nav-button-bracket:focus-visible .bracket-right {
+  color: #60a5fa;
+}
+
+.nav-button-bracket:focus-visible .button-text {
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.3);
+}
+
+/* Backdrop blur support */
+@supports (backdrop-filter: blur(12px)) {
+  nav {
+    backdrop-filter: blur(12px);
+  }
+}
+/* Subtle bottom lighting effect */
+.subtle-bottom-lighting {
+  position: relative;
+}
+
+.subtle-bottom-lighting::after {
+  content: '';
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  height: 50vh;
+  background: linear-gradient(
+    to top,
+    rgba(100, 100, 100, 0.2) 0%,
+    rgba(80, 80, 80, 0.15) 15%,
+    rgba(60, 60, 60, 0.1) 30%,
+    rgba(40, 40, 40, 0.06) 50%,
+    rgba(20, 20, 20, 0.03) 70%,
+    transparent 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
